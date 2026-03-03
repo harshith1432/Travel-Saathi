@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Saathi - Find Your Perfect Travel Buddy</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container" id="app">
+        <!-- Main content will be dynamically injected here -->
+        <header id="app-header">
+            <div class="logo">TravelSaathi</div>
+            <div class="header-actions">
+                <i class="fa-regular fa-bell" id="notification-bell" style="cursor: pointer;"></i>
+                <button id="logout-btn" class="btn-text" style="display:none; margin-left:10px;">Logout</button>
+            </div>
+        </header>
+
+        <!-- Auth View -->
+        <div id="auth-view" class="view" style="display: none; padding: 20px;">
+            <div style="text-align: center; margin-top: 40px;">
+                <h1 style="font-size: 2rem;">Welcome to <br><span style="color: var(--primary)">Travel Saathi</span>
+                </h1>
+                <p style="color: var(--text-muted); margin-top: 10px;">Your safer way to travel together.</p>
+            </div>
+
+            <div id="login-form-container" class="card" style="margin-top: 30px;">
+                <h2 style="margin-bottom: 20px;">Login</h2>
+                <form id="login-form">
+                    <div class="input-group">
+                        <label>Email</label>
+                        <input type="email" id="login-email" required placeholder="Enter your email">
+                    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" id="login-password" required placeholder="Enter password">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+                </form>
+                <p style="margin-top: 20px; text-align: center; color: var(--text-muted);">
+                    Don't have an account? <a href="#" id="go-to-signup"
+                        style="color: var(--primary); font-weight: 600;">Sign Up</a>
+                </p>
+            </div>
+
+            <div id="signup-form-container" class="card" style="margin-top: 30px; display: none;">
+                <h2 style="margin-bottom: 20px;">Sign Up</h2>
+                <form id="signup-form">
+                    <div class="input-group">
+                        <label>Full Name</label>
+                        <input type="text" id="signup-name" required placeholder="Enter your full name">
+                    </div>
+                    <div class="input-group">
+                        <label>Email</label>
+                        <input type="email" id="signup-email" required placeholder="Enter your email">
+                    </div>
+                    <div class="input-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="signup-phone" required placeholder="Enter phone number">
+                    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" id="signup-password" required placeholder="Create password">
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <div class="input-group" style="flex: 1;">
+                            <label>Age</label>
+                            <input type="number" id="signup-age" placeholder="Age">
+                        </div>
+                        <div class="input-group" style="flex: 1;">
+                            <label>Gender</label>
+                            <select id="signup-gender"
+                                style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;">
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
+                </form>
+                <p style="margin-top: 20px; text-align: center; color: var(--text-muted);">
+                    Already have an account? <a href="#" id="go-to-login"
+                        style="color: var(--primary); font-weight: 600;">Login</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Notifications View -->
+        <div id="notifications-view" class="view" style="display: none; padding: 20px; margin-bottom: 80px;">
+            <h1>Notifications</h1>
+            <div id="notifications-list" style="margin-top: 24px;">
+                <div style="text-align: center; padding: 40px; color: var(--text-muted);">No new notifications.</div>
+            </div>
+        </div>
+
+        <!-- Dashboard View (Home) -->
+
+        <!-- Dashboard View (Home) -->
+        <main id="dashboard-view" class="view" style="padding: 20px; margin-bottom: 80px;">
+            <div class="welcome-section">
+                <h1>Where are you <br><span style="color: var(--primary)">traveling next?</span></h1>
+                <p style="color: var(--text-muted); margin-top: 8px;">Find verified companions to share your journey
+                    safely.</p>
+            </div>
+
+            <div class="search-box card" style="margin-top: 24px;">
+                <div class="input-group">
+                    <label>From</label>
+                    <input type="text" id="search-from" placeholder="Enter starting city" value="Delhi">
+                </div>
+                <div class="input-group">
+                    <label>To</label>
+                    <input type="text" id="search-to" placeholder="Enter destination" value="Manali">
+                </div>
+                <button id="search-btn" class="btn btn-primary" style="width: 100%;">
+                    Find Companion <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <h3 style="margin: 24px 0 16px;">Available Companions</h3>
+            <div id="companions-list">
+                <!-- Trip cards will be injected here -->
+                <div style="text-align: center; padding: 40px; color: var(--text-muted);">
+                    Search for a destination to see available companions.
+                </div>
+            </div>
+        </main>
+
+        <!-- Post View -->
+        <div id="post-view" class="view" style="display: none; padding: 20px; margin-bottom: 80px;">
+            <h1>Post a <br><span style="color: var(--primary)">New Trip</span></h1>
+            <div class="card" style="margin-top: 24px;">
+                <form id="post-trip-form">
+                    <div class="input-group">
+                        <label>From Location</label>
+                        <input type="text" id="post-from" required placeholder="Where are you starting from?">
+                    </div>
+                    <div class="input-group">
+                        <label>To Location</label>
+                        <input type="text" id="post-to" required placeholder="Where are you going?">
+                    </div>
+                    <div class="input-group">
+                        <label>Date & Time</label>
+                        <input type="datetime-local" id="post-datetime" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Travel Mode</label>
+                        <select id="post-mode"
+                            style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;">
+                            <option value="bus">Bus</option>
+                            <option value="train">Train</option>
+                            <option value="car">Car (Personal)</option>
+                            <option value="cab">Cab/Sharing</option>
+                            <option value="flight">Flight</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Create Post</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Explore View -->
+        <div id="explore-view" class="view" style="display: none; padding: 20px; margin-bottom: 80px;">
+            <h1>Explore <br><span style="color: var(--primary)">Trips</span></h1>
+            <div id="all-trips-list" style="margin-top: 24px;">
+                <div style="text-align: center; padding: 40px; color: var(--text-muted);">Loading trips...</div>
+            </div>
+        </div>
+
+        <!-- Chat View (List of active chats) -->
+        <div id="chat-view" class="view" style="display: none; padding: 20px; margin-bottom: 80px;">
+            <h1>Your <br><span style="color: var(--primary)">Chats</span></h1>
+            <div id="chats-list" style="margin-top: 24px; display: flex; flex-direction: column; gap: 12px;">
+                <!-- Active chats will be injected here -->
+                <div style="text-align: center; padding: 40px; color: var(--text-muted);">No active chats yet. Connect
+                    with travelers to start chatting!</div>
+            </div>
+        </div>
+
+        <!-- Chat Window View (Individual chat) -->
+        <div id="chat-window-view" class="view"
+            style="display: none; height: 100vh; flex-direction: column; background: var(--background);">
+            <header
+                style="padding: 15px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 15px; position: sticky; top: 0; background: white; z-index: 10;">
+                <i class="fa-solid fa-arrow-left" id="chat-back-btn" style="cursor: pointer; font-size: 1.2rem;"></i>
+                <div>
+                    <h3 id="chat-user-name" style="font-size: 1.1rem; margin: 0;">User Name</h3>
+                    <span style="font-size: 0.75rem; color: var(--secondary);">Online</span>
+                </div>
+            </header>
+
+            <div id="message-list"
+                style="flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 12px; background: #f9f9f9;">
+                <!-- Messages will be injected here -->
+            </div>
+
+            <div
+                style="padding: 15px; border-top: 1px solid var(--border); display: flex; gap: 10px; background: white; position: sticky; bottom: 0;">
+                <input type="text" id="message-input" placeholder="Type a message..."
+                    style="flex: 1; border-radius: 25px; padding: 12px 20px; border: 1px solid var(--border);">
+                <button id="send-message-btn" class="btn btn-primary"
+                    style="width: 50px; height: 50px; border-radius: 50%; padding: 0;">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Profile View -->
+        <div id="profile-view" class="view" style="display: none; padding: 20px; margin-bottom: 80px;">
+            <h1>User <br><span style="color: var(--primary)">Profile</span></h1>
+            <div id="profile-content" class="card" style="margin-top: 24px;">
+                <!-- Profile details will be injected here -->
+                <div style="text-align: center; padding: 40px;">Loading profile...</div>
+            </div>
+            <button id="edit-profile-btn" class="btn btn-outline" style="width: 100%; margin-top: 10px;">Edit
+                Profile</button>
+        </div>
+
+        <!-- Navigation Bar -->
+        <nav class="nav-bar" id="bottom-nav" style="display: none;">
+            <a href="#" class="nav-item active" data-view="dashboard-view">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </a>
+            <a href="#" class="nav-item" data-view="explore-view">
+                <i class="fa-solid fa-compass"></i>
+                <span>Explore</span>
+            </a>
+            <a href="#" class="nav-item" data-view="post-view">
+                <i class="fa-solid fa-plus-circle" style="font-size: 1.5rem; color: var(--primary);"></i>
+                <span>Post</span>
+            </a>
+            <a href="#" class="nav-item" data-view="chat-view">
+                <i class="fa-solid fa-message"></i>
+                <span>Chat</span>
+            </a>
+            <a href="#" class="nav-item" data-view="profile-view">
+                <i class="fa-solid fa-user"></i>
+                <span>Profile</span>
+            </a>
+        </nav>
+
+        <!-- Profile Detail Modal -->
+        <div id="profile-modal" class="modal"
+            style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1000;">
+            <div class="modal-overlay"
+                style="position: absolute; width: 100%; height: 100%; background: rgba(0,0,0,0.5);"></div>
+            <div class="modal-content card"
+                style="position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; margin-bottom: 0; border-radius: 20px 20px 0 0; max-height: 90vh; overflow-y: auto;">
+                <div style="display: flex; justify-content: flex-end;">
+                    <button class="btn-text" id="close-modal-btn" style="font-size: 1.5rem;">&times;</button>
+                </div>
+                <div id="modal-profile-content">
+                    <!-- Dynamic content -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Edit Profile Modal -->
+        <div id="edit-profile-modal" class="modal"
+            style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1000;">
+            <div class="modal-overlay"
+                style="position: absolute; width: 100%; height: 100%; background: rgba(0,0,0,0.5);"></div>
+            <div class="modal-content card"
+                style="position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; margin-bottom: 0; border-radius: 20px 20px 0 0; max-height: 90vh; overflow-y: auto;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2 style="font-size: 1.25rem;">Edit Profile</h2>
+                    <button class="btn-text" id="close-edit-modal-btn" style="font-size: 1.5rem;">&times;</button>
+                </div>
+                <form id="edit-profile-form">
+                    <div class="input-group">
+                        <label>Full Name</label>
+                        <input type="text" id="edit-name" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="edit-phone" placeholder="Enter your phone number">
+                    </div>
+                    <div class="input-group">
+                        <label>Address</label>
+                        <input type="text" id="edit-address" placeholder="Enter your address">
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <div class="input-group" style="flex: 1;">
+                            <label>Age</label>
+                            <input type="number" id="edit-age">
+                        </div>
+                        <div class="input-group" style="flex: 1;">
+                            <label>Gender</label>
+                            <select id="edit-gender"
+                                style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;">
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Bio</label>
+                        <textarea id="edit-bio" rows="3" placeholder="Tell us about yourself"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Save Changes</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
