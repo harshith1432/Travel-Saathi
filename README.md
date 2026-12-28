@@ -1,5 +1,7 @@
 # Travel Saathi 🌍
 
+[![CI](https://github.com/harshith1432/Travel-Saathi/actions/workflows/ci.yml/badge.svg)](https://github.com/harshith1432/Travel-Saathi/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) ![Python](https://img.shields.io/badge/python-3.12-blue.svg)
+
 **Travel Saathi** is a modern, full-stack travel companion application designed to connect solo travelers. Whether you're planning a trip or looking for someone to join your journey, Travel Saathi makes it safe, social, and seamless.
 
 ## ✨ Key Features
